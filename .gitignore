@@ -1,0 +1,8 @@
+target/
+.idea/
+.allure/
+logs/
+*.iws
+*.iml
+*.ipr
+**/*-local.properties

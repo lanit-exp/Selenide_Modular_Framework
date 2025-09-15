@@ -1,0 +1,82 @@
+default:
+  image: toodot/runner_for_kgh:maven-java-3.9.9-jdk17-chromedriver133-alekseevskiyav
+  tags:
+    - lanit-qa
+  before_script:
+    # Test chromedriver
+    - chromedriver --version
+    # Test selenoid
+    #    - wget --spider http://selenoid:4444/wd/hub
+    # Print environment
+    - echo $CI_COMMIT_REF_NAME
+    - echo $CI_PIPELINE_SOURCE
+    - echo ${STAND}
+    - export ALLURE="./allurectl/allurectl"
+    - chmod +x $ALLURE
+    - if [ -z "${ALLURE_PROJECT_ID}" ]; then echo "!!! WARNING - в запуск не передан ALLURE_PROJECT_ID !!!"; exit 1; fi
+    - if [ -z "${STAND}" ]; then echo "!!! WARNING - в запуск не передан параметр STAND !!!"; exit 1; fi
+    - echo $ALLURE_PROJECT_ID
+
+cache:
+  paths:
+    - .m2/repository/
+
+variables:
+  ALLURE_RESULTS: ./target/allure-results
+  ALLURE_TESTPLAN_PATH: ./testplan.json
+  ALLURE_PROJECT_ID:
+    value: ""
+    description: "Allure TestOps project ID"
+  THREADS:
+    value: "1"
+    description: "Threads count"
+  STAND:
+    value: "stage"
+    options:
+      - "stage"
+      - "dev"
+      - "test"
+    description: "Stand name"
+  LOG_LEVEL:
+    value: "ERROR"
+    options:
+      - "ERROR"
+      - "DEBUG"
+      - "INFO"
+    description: "Уровень логирования"
+  BROWSER:
+    value: "chrome"
+    options:
+      - "chrome"
+      - "yandex"
+    description: "Браузер"
+  TESTS_FILTER:
+    value: ""
+    description: "Test-case class name regex filter"
+  ALLURE_LAUNCH_NAME:
+    value: ""
+    description: "Set launch name"
+  TZ: "Europe/Moscow"
+
+test-ops-job:
+  allow_failure: true
+  script:
+    - $ALLURE job-run plan --output-file $ALLURE_TESTPLAN_PATH
+    - cat $ALLURE_TESTPLAN_PATH
+    # Извлечение списка тестов из testplan.json
+    - TESTS_FILTER=$(jq -r '.tests[] | .selector' $ALLURE_TESTPLAN_PATH | sed 's/\.\([^.]*\)$/#\1/' | tr '\n' ',' | sed 's/,$//')
+    - $ALLURE watch --results $ALLURE_RESULTS -- mvn clean test -Pnexus -Dgrops="${TESTS_FILTER}" -Dstand=${STAND} -DthreadCount=$THREADS -Dselenoid.usage=true -Dlog.level=$LOG_LEVEL -DbrowserName=$BROWSER -s settings.xml
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: never
+    - if: '$CI_PIPELINE_SOURCE == "api"'
+      when: always
+
+gitlab-job:
+  allow_failure: true
+  variables:
+    ALLURE_LAUNCH_NAME: "Autotests on branch master at $CI_PIPELINE_CREATED_AT"
+  script:
+    - $ALLURE watch --results $ALLURE_RESULTS -- mvn clean test -Pnexus -Dtest="${TESTS_FILTER}" -Dstand=${STAND} -DthreadCount=$THREADS -Dselenoid.usage=true -Dlog.level=$LOG_LEVEL -DbrowserName=$BROWSER -s settings.xml
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == "schedule"'

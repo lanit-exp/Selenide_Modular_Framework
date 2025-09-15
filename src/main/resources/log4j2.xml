@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <!-- Console Appender -->
+        <Console name="ConsoleAppender" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level [%c{1}] - %msg%n"/>
+        </Console>
+
+        <!-- File Appender -->
+        <File name="FileAppender" fileName="logs/tests.log" append="false">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level [%c{1}] - %msg%n"/>
+        </File>
+
+        <!-- CDP Console Appender -->
+        <!-- Установлено ограничение сообщения в 500 символов -->
+        <Console name="CDPConsole" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level [CDP] %.-500msg%n"/>
+        </Console>
+
+        <!-- CDP File Appender -->
+        <!-- Записывает полные логи [CDP] в файл logs/cdp.log -->
+        <File name="CDPFileAppender" fileName="logs/cdp.log" append="false">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level [CDP] %msg%n"/>
+        </File>
+    </Appenders>
+
+    <Loggers>
+
+        <!-- Root Logger -->
+        <Root level="${env:LOG_LEVEL:-INFO}">
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="FileAppender"/>
+        </Root>
+
+        <Logger name="com.codeborne.selenide" level="WARN">
+            <AppenderRef ref="ConsoleAppender"/>
+        </Logger>
+
+        <Logger name="org.hibernate" level="WARN">
+            <AppenderRef ref="ConsoleAppender"/>
+        </Logger>
+
+        <!-- CDP Logger -->
+        <!-- Для получения логов в консоль установи level="DEBUG" -->
+        <Logger name="org.openqa.selenium.devtools.Connection" level="OFF" additivity="false">
+            <AppenderRef ref="CDPConsole"/>
+            <AppenderRef ref="CDPFileAppender"/>
+        </Logger>
+
+    </Loggers>
+</Configuration>
