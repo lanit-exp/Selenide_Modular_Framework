@@ -167,21 +167,21 @@ default void clickButton(String buttonName) {
 SMF использует современный стек технологий, обеспечивающий надежность и гибкость:
 
 ### UI-тестирование
-- **Selenide 7.5.1**: удобный фреймворк для автоматизации браузера.
-- **Selenium 4.35.0**: базовый драйвер для работы с браузерами.
+- **Selenide 7.19.1**: удобный фреймворк для автоматизации браузера.
+- **Selenium 4.53.0**: базовый драйвер для работы с браузерами.
 
 ### API-тестирование
-- **RestAssured 5.3.1**: мощная библиотека для REST API.
-- **Jackson 2.18.3**: сериализация/десериализация JSON.
+- **RestAssured 5.5.7**: мощная библиотека для REST API.
+- **Jackson 2.23.0**: сериализация/десериализация JSON.
 
 ### Общие
-- **Язык**: Java 17+ (`maven.compiler.source/target=17`).
-- **Тестирование**: TestNG 7.11.0.
+- **Язык**: Java 25 (`maven.compiler.release=25`).
+- **Тестирование**: TestNG 7.12.0.
 - **Сборка**: Maven.
-- **Отчеты**: Allure Report 2.19.0.
+- **Отчеты**: Allure Java 2.35.6.
 - **Логирование**: Log4j + SLF4J.
 - **Утилиты**:
-    - **Lombok 1.18.28**: минимизация boilerplate-кода.
+    - **Lombok 1.18.42**: минимизация boilerplate-кода.
     - **Owner 1.0.12**: управление конфигурацией.
     - **JavaFaker 1.0.2**: генерация тестовых данных.
     - **AssertJ 3.24.2**: улучшенные assertions.
@@ -270,16 +270,24 @@ public abstract class Control implements IControl {
 ## ⚡ Быстрый старт
 
 ### Требования
-- **JDK 17+**: для работы фреймворка.
-- **Maven 3.6+**: для сборки и зависимостей.
-- **Браузеры**: Chrome, Firefox, Edge, Yandex Browser.
-- **Allure Commandline**: для отчетов.
 
-### Клонирование
+Установите JDK 25 и Maven 3.9.x. Настройте `JAVA_HOME` и выберите JDK 25 для проекта и Maven в IDE.
+Для UI-тестов нужен браузер или доступ к Selenoid. Для просмотра отчётов локально установите Allure Commandline.
+
+### Проверка сборки без внешнего стенда
+
+После клонирования откройте каталог с `pom.xml` и выполните команды.
+
 ```bash
-git clone <repository-url>
+mvn -v
+mvn clean package -DskipTests
 ```
-Импортируйте проект в IntelliJ IDEA как Maven-проект.
+
+В выводе `mvn -v` проверьте, что Maven использует Java 25. Команда сборки компилирует код и примеры тестов, затем создаёт JAR в каталоге `target`. Запуск тестов пропускается.
+
+### GitLab CI
+
+В переменной проекта `JAVA25_CI_IMAGE` укажите образ с JDK 25, Maven 3.9.x, ChromeDriver, jq и стандартными утилитами shell. Для существующих заданий TestOps обеспечьте доступ к Selenoid, файлам `./allurectl/allurectl` и `settings.xml` в рабочем каталоге. Учетные данные передавайте через защищённые переменные CI.
 
 ### Настройка
 1. Скопируйте `src/test/resources/config/web/web-config-test.properties`.

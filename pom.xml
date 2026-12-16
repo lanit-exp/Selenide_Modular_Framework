@@ -12,42 +12,42 @@
         <!--    Project config    -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
-        <maven-compiler-plugin.version>3.12.0</maven-compiler-plugin.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.5.2</maven-surefire-plugin.version>
         <testng.parallel>classes</testng.parallel>
         <threadCount>1</threadCount>
 
         <!--    Test frameworks    -->
-        <rest-assured.version>5.3.1</rest-assured.version>
-        <selenide.version>7.5.1</selenide.version>
-        <selenium.version>4.35.0</selenium.version>
-        <testng.version>7.11.0</testng.version>
+        <rest-assured.version>5.5.7</rest-assured.version>
+        <selenide.version>7.19.1</selenide.version>
+        <selenium.version>4.53.0</selenium.version>
+        <testng.version>7.12.0</testng.version>
         <assertj.version>3.24.2</assertj.version>
 
         <!--    Utils    -->
-        <aspectj.version>1.9.20.1</aspectj.version>
+        <aspectj.version>1.9.27</aspectj.version>
         <owner.version>1.0.12</owner.version>
-        <jackson-annotations.version>2.18.3</jackson-annotations.version>
-        <jackson-databind.version>2.18.3</jackson-databind.version>
-        <jackson-datatype-jsr310.version>2.18.3</jackson-datatype-jsr310.version>
+        <jackson-annotations.version>2.23</jackson-annotations.version>
+        <jackson-databind.version>2.23.0</jackson-databind.version>
+        <jackson-datatype-jsr310.version>2.23.0</jackson-datatype-jsr310.version>
         <javafaker.version>1.0.2</javafaker.version>
         <jsonassert.version>1.5.1</jsonassert.version>
         <commons-io.version>2.13.0</commons-io.version>
+        <expressly.version>5.0.0</expressly.version>
         <hb.validation.version>8.0.1.Final</hb.validation.version>
-        <lombok.version>1.18.28</lombok.version>
+        <lombok.version>1.18.42</lombok.version>
         <jakarta.api.version>2.1.1</jakarta.api.version>
         <org.apache.commons.version>3.13.0</org.apache.commons.version>
 
         <!--    REPORTS    -->
-        <allure-assertj.version>2.19.0</allure-assertj.version>
-        <allure-java-commons.version>2.19.0</allure-java-commons.version>
+        <allure-assertj.version>2.35.6</allure-assertj.version>
+        <allure-java-commons.version>2.35.6</allure-java-commons.version>
         <allure.maven.version>2.12.0</allure.maven.version>
-        <allure-rest-assured.version>2.19.0</allure-rest-assured.version>
-        <allure-selenide.version>2.19.0</allure-selenide.version>
-        <allure-testng.version>2.19.0</allure-testng.version>
-        <log4j-slf4j2-impl.version>2.20.0</log4j-slf4j2-impl.version>
+        <allure-rest-assured.version>2.35.6</allure-rest-assured.version>
+        <allure-selenide.version>2.35.6</allure-selenide.version>
+        <allure-testng.version>2.35.6</allure-testng.version>
+        <log4j-slf4j2-impl.version>2.26.1</log4j-slf4j2-impl.version>
         <jul-to-slf4j.version>2.0.17</jul-to-slf4j.version>
 
         <!--    STAND    -->
@@ -56,6 +56,11 @@
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>com.google.code.findbugs</groupId>
+            <artifactId>jsr305</artifactId>
+            <version>3.0.2</version>
+        </dependency>
 
         <!--    Test frameworks    -->
         <dependency>
@@ -149,6 +154,12 @@
             <groupId>org.hibernate.validator</groupId>
             <artifactId>hibernate-validator</artifactId>
             <version>${hb.validation.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.expressly</groupId>
+            <artifactId>expressly</artifactId>
+            <version>${expressly.version}</version>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -248,8 +259,13 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>${maven-compiler-plugin.version}</version>
                 <configuration>
-                    <source>${maven.compiler.source}</source>
-                    <target>${maven.compiler.target}</target>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
                 </configuration>
             </plugin>
             <plugin>
