@@ -1,8 +1,10 @@
 default:
-  image: toodot/runner_for_kgh:maven-java-3.9.9-jdk17-chromedriver133-alekseevskiyav
+  image: "$JAVA25_CI_IMAGE"
   tags:
     - lanit-qa
   before_script:
+    - java -version
+    - mvn -version
     # Test chromedriver
     - chromedriver --version
     # Test selenoid
