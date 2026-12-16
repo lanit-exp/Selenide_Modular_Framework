@@ -280,10 +280,10 @@ public abstract class Control implements IControl {
 
 ```bash
 mvn -v
-mvn clean test -Dtest=Java25CompatibilityTest
+mvn clean package -DskipTests
 ```
 
-В выводе `mvn -v` проверьте, что Maven использует Java 25. Два теста проверяют обработку JSON, дат и ограничений DTO на локальных данных. Результаты Allure появятся в `target/allure-results`.
+В выводе `mvn -v` проверьте, что Maven использует Java 25. Команда сборки компилирует код и примеры тестов, затем создаёт JAR в каталоге `target`. Запуск тестов пропускается.
 
 ### GitLab CI
 
